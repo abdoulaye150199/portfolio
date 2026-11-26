@@ -32,9 +32,11 @@
       ["React", "&", "Figma"],
       ["Java", "&", "Spring"],
       ["Angular", "&", "UI/UX"],
-      ["Node.js", "&", "Design"]
+      ["Node.js", "&", "Design"],
+      ["Docker", "&", "CI/CD"],
+      ["Git", "&", "Linux"]
     ],
-    "skillRoles": ["Designer", "Développeur", "Designer", "Développeur"],
+    "skillRoles": ["Designer", "Développeur", "Designer", "Développeur", "DevOps", "DevOps"],
     "cta": "Contactez-moi"
   },
   "about": {
@@ -72,6 +74,7 @@
     { "name": "Flutter", "category": "Mobile", "icon": "https://cdn.simpleicons.org/flutter", "featured": true },
     { "name": "Dart", "category": "Mobile", "icon": "https://cdn.simpleicons.org/dart" },
     { "name": "Linux / Shell", "category": "Outils", "icon": "https://cdn.simpleicons.org/linux/ffffff" },
+    { "name": "DevOps", "category": "Infrastructure", "icon": "/icons/devops.svg", "featured": true },
     { "name": "C", "category": "Backend", "icon": "https://cdn.simpleicons.org/c" },
     { "name": "MySQL", "category": "Base de données", "icon": "https://cdn.simpleicons.org/mysql" },
     { "name": "PostgreSQL", "category": "Base de données", "icon": "https://cdn.simpleicons.org/postgresql", "featured": true },

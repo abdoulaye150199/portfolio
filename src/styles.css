@@ -284,6 +284,12 @@ html,body{width:100%;max-width:none;overflow-x:clip}
 .hero h1.hero-title>.hero-title-lead{position:absolute;top:0;left:3.2vw;height:100%;display:flex;align-items:center;gap:clamp(24px,4.7vw,76px);white-space:nowrap}
 .hero h1.hero-title>.hero-title-role{position:absolute;top:0;right:11%;left:auto;height:100%;display:flex;align-items:center}
 .hero-filter-defs{position:absolute;inset:0;width:0;height:0;overflow:visible;pointer-events:none}
+@media(max-width:900px){
+  .header.menu-open nav.open a,
+  .header.menu-open nav.open a:hover,
+  .header.menu-open nav.open a:focus-visible{color:#fff;font-size:16px}
+  .header.menu-open .menu{color:#fff}
+}
 .hero-liquid-image{--liquid-window:radial-gradient(ellipse 205px 160px at var(--pointer-x,50%) var(--pointer-y,50%),#fff 0 42%,rgba(255,255,255,.82) 68%,transparent 100%);--face-guard:radial-gradient(ellipse 150px 185px at var(--face-x,56%) var(--face-y,27%),transparent 0 82%,#fff 100%);position:absolute;z-index:3;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 43%;opacity:0;pointer-events:none;filter:url(#hero-liquid-filter);mask-image:var(--liquid-window),var(--face-guard);-webkit-mask-image:var(--liquid-window),var(--face-guard);mask-composite:intersect;-webkit-mask-composite:source-in;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;transition:opacity .18s linear;will-change:filter,mask-image}
 .hero-media.has-liquid .hero-liquid-image{opacity:1}
 @media(pointer:coarse){.hero-liquid-image{display:none}}
