@@ -12,6 +12,13 @@ dist
 dist-ssr
 *.local
 
+# Local assets used by inspi.html
+!wp-content/
+!wp-content/themes/
+!wp-content/themes/piven/
+!wp-content/themes/piven/dist/
+!wp-content/themes/piven/dist/**
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -63,7 +63,7 @@ export default function Technologies({ technologies }) {
 
   return <section className="tech tech-horizontal" id="technologies" ref={sectionRef}>
     <div className="tech-sticky">
-      <SectionLabel number="02">Technologies</SectionLabel>
+      <SectionLabel number="03">Technologies</SectionLabel>
       <div className="tech-heading">
         <h2 data-reveal>Mon arsenal<br /><em>créatif.</em></h2>
         <p data-reveal>Des outils modernes au service d’interfaces rapides, accessibles et évolutives.</p>

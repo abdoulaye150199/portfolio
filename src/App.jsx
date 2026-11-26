@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import portfolio from './data/portfolio.json';
 import { useReveal } from './hooks/useReveal';
 import Header from './components/layout/Header';
@@ -16,20 +16,24 @@ export default function App() {
   const recentProjects = [...portfolio.projects].reverse();
   useReveal();
 
+  useEffect(() => {
+    if (window.scrollX) window.scrollTo(0, window.scrollY);
+  }, []);
+
   const finishIntro = useCallback(() => {
     setReady(true);
-    window.setTimeout(() => setShowIntro(false), 500);
+    window.setTimeout(() => setShowIntro(false), 760);
   }, []);
 
   return <>
     <div className="noise" />
-    {showIntro && <Intro name={portfolio.profile.name} video={portfolio.hero.video} onDone={finishIntro} />}
-    <Header name={portfolio.profile.name} avatar="/img/moi.png" navigation={portfolio.navigation} />
+    {showIntro && <Intro name={portfolio.profile.name} onDone={finishIntro} />}
+    <Header name={portfolio.profile.name} navigation={portfolio.navigation} />
     <main>
-      <Hero ready={ready} content={portfolio.hero} profile={portfolio.profile} projects={recentProjects} />
+      <Hero ready={ready} content={portfolio.hero} profile={portfolio.profile} />
+      <Projects projects={recentProjects} />
       <About content={portfolio.about} bio={portfolio.profile.bio} />
       <Technologies technologies={portfolio.technologies} />
-      <Projects projects={recentProjects} />
       <Experience experiences={portfolio.experiences} profile={portfolio.profile} />
       <Contact profile={portfolio.profile} />
     </main>

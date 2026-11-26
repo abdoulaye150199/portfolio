@@ -34,6 +34,9 @@ export default function FeaturedProject({ projects }) {
   >
     <div className="featured-visual" style={{ background: project.color, color: project.ink }}>
       <img src={project.image} alt={`Aperçu du projet ${project.name}`} />
+      <div className="featured-tint" />
+      <span>Projet à la une · {project.type}</span>
+      <strong>{project.name}</strong>
       <div className="project-dots">
         {projects.map(({ id }, projectIndex) => <i className={projectIndex === index ? 'active' : ''} key={id} />)}
       </div>

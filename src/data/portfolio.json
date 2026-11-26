@@ -18,16 +18,23 @@
   },
   "navigation": [
     { "label": "Accueil", "target": "home" },
+    { "label": "Projets", "target": "projets" },
     { "label": "À propos", "target": "about" },
     { "label": "Technologies", "target": "technologies" },
-    { "label": "Projets", "target": "projets" },
     { "label": "Parcours", "target": "parcours" },
     { "label": "Contact", "target": "contact" }
   ],
   "hero": {
     "video": "/assets/hero-video.mp4",
-    "kicker": "Fullstack developer · UI/UX designer · Dakar",
-    "lines": ["Je conçois.", "Je développe.", "Je déploie."],
+    "kicker": "Développeur full stack · Designer UI/UX · Dakar",
+    "lines": ["React", "&", "Figma"],
+    "skillSlides": [
+      ["React", "&", "Figma"],
+      ["Java", "&", "Spring"],
+      ["Angular", "&", "UI/UX"],
+      ["Node.js", "&", "Design"]
+    ],
+    "skillRoles": ["Designer", "Développeur", "Designer", "Développeur"],
     "cta": "Contactez-moi"
   },
   "about": {
@@ -35,6 +42,18 @@
     "accent": "je crée des expériences.",
     "years": "04+",
     "projects": "11",
+    "services": [
+      { "title": "Design UI/UX", "description": "Recherche utilisateur, architecture de l’information et interfaces intuitives pour le web et le mobile." },
+      { "title": "Développement web", "description": "Applications et sites rapides, accessibles et maintenables, du frontend aux API." },
+      { "title": "Applications métier", "description": "Outils de gestion et plateformes qui simplifient les opérations quotidiennes." },
+      { "title": "Direction artistique", "description": "Identités, prototypes et visuels cohérents du premier écran jusqu’au produit final." }
+    ],
+    "values": [
+      { "title": "Penser utile", "description": "Chaque interface doit résoudre un vrai besoin et rendre l’action plus simple." },
+      { "title": "Soigner les détails", "description": "La qualité se joue dans les transitions, les états et les petits gestes." },
+      { "title": "Construire pour durer", "description": "Des bases claires pour faire évoluer le produit sans le fragiliser." }
+    ],
+    "industries": ["Santé", "Éducation", "Finance", "E-commerce", "Culture", "Services", "Gestion", "Secteur public"],
     "marquee": ["DESIGN", "DEVELOPMENT", "MOTION", "EXPERIENCE", "DESIGN", "DEVELOPMENT"]
   },
   "technologies": [

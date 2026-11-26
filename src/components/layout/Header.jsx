@@ -1,48 +1,43 @@
 import { useEffect, useState } from 'react';
 import { scrollToSection } from '../../utils/navigation';
 
-export default function Header({ name, avatar, navigation }) {
+export default function Header({ name, navigation }) {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [hovered, setHovered] = useState(false);
+  const [screen, setScreen] = useState('home');
 
   useEffect(() => {
-    const updateHeader = () => setScrolled(window.scrollY > 90);
-    updateHeader();
-    window.addEventListener('scroll', updateHeader, { passive: true });
-    return () => window.removeEventListener('scroll', updateHeader);
-  }, []);
-
-  const expanded = !scrolled || hovered || open;
+    const sections = navigation.map(({ target }) => document.getElementById(target)).filter(Boolean);
+    if (!sections.length) return undefined;
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visible[0]) setScreen(visible[0].target.id);
+    }, { rootMargin: '-24% 0px -45% 0px', threshold: [0, .15, .35, .6] });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [navigation]);
 
   return <header
-    className={`header ${scrolled ? 'is-scrolled' : ''} ${expanded ? 'is-expanded' : 'is-collapsed'}`}
-    onMouseEnter={() => setHovered(true)}
-    onMouseLeave={() => setHovered(false)}
-    onFocus={() => setHovered(true)}
-    onBlur={(event) => {
-      if (!event.currentTarget.contains(event.relatedTarget)) setHovered(false);
-    }}
+    className={`header ${open ? 'menu-open' : ''} ${screen === 'home' ? 'is-over-dark' : 'is-over-light'}`}
   >
     <a className="logo" href="#home" onClick={(event) => scrollToSection(event, 'home')}>
-      <span className="nav-avatar"><img src={avatar} alt="" /><i /></span>
       <span>{name}</span>
     </a>
     <nav className={open ? 'open' : ''}>
-      {navigation.map(({ label, target }) => (
+      {navigation.map(({ label, target }, index) => (
         <a
           key={target}
           href={`#${target}`}
+          style={{ '--nav-delay': `${index * 35}ms` }}
           onClick={(event) => {
             scrollToSection(event, target);
             setOpen(false);
           }}
         >
-          {label}
+          <span>{label}</span>
+          <span className="nav-scan" aria-hidden="true">{Array.from({ length: 5 }, (_, dot) => <i key={dot} />)}</span>
         </a>
       ))}
     </nav>
-    <div className="nav-status" aria-hidden="true"><i /><i /><i /></div>
     <button className="menu" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
       <i /><i />
     </button>
